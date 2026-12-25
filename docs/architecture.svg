@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-label="CustomerTech India 3-Tier System Architecture Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2942" />
+    </marker>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F2942" />
+      <stop offset="100%" stop-color="#1A3F63" />
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F2942" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1120" height="520" fill="#F4F7FA" rx="14" />
+
+  <!-- Top Banner -->
+  <rect x="0" y="0" width="1120" height="74" fill="url(#headerGrad)" rx="14" />
+  <rect x="0" y="56" width="1120" height="18" fill="url(#headerGrad)" />
+  <text x="36" y="34" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">CustomerTech India — 3-Tier System Architecture</text>
+  <text x="36" y="56" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">AI-Powered Customer Intelligence &amp; Retention Platform | React + Node.js + Python ML</text>
+
+  <!-- Tier 1: Presentation Layer -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="106" width="290" height="316" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  </g>
+  <rect x="36" y="106" width="290" height="44" rx="12" fill="#0D9488" />
+  <rect x="36" y="136" width="290" height="14" fill="#0D9488" />
+  <text x="56" y="133" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. Presentation Layer (React UI)</text>
+
+  <text x="56" y="176" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Vite + TypeScript + Tailwind + Recharts</text>
+  <rect x="56" y="192" width="250" height="58" rx="8" fill="#F0FDFA" stroke="#99F6E4" />
+  <text x="68" y="213" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Executive Overview (FR-02)</text>
+  <text x="68" y="232" fill="#475569" font-family="system-ui, sans-serif" font-size="11">KPI Cards, Contract &amp; Tenure Charts</text>
+
+  <rect x="56" y="262" width="250" height="58" rx="8" fill="#F0FDFA" stroke="#99F6E4" />
+  <text x="68" y="283" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Single Risk Predictor (FR-03, FR-04)</text>
+  <text x="68" y="302" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Gauge, Risk Badge &amp; Action Playbook</text>
+
+  <rect x="56" y="332" width="250" height="58" rx="8" fill="#F0FDFA" stroke="#99F6E4" />
+  <text x="68" y="353" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">CSV Batch Profiler (FR-01, FR-05)</text>
+  <text x="68" y="372" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Drag-Drop Upload, Sortable Table, Export</text>
+  <text x="56" y="408" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Served via Nginx Container (:80 / :5173)</text>
+
+  <!-- Tier 2: API Gateway / Application Layer -->
+  <g filter="url(#cardShadow)">
+    <rect x="415" y="106" width="290" height="316" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  </g>
+  <rect x="415" y="106" width="290" height="44" rx="12" fill="#0F2942" />
+  <rect x="415" y="136" width="290" height="14" fill="#0F2942" />
+  <text x="435" y="133" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. REST API Gateway (Node.js)</text>
+
+  <text x="435" y="176" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Express + TypeScript + Zod Validation</text>
+
+  <rect x="435" y="192" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="447" y="218" fill="#0F2942" font-family="monospace" font-size="11.5" font-weight="700">GET  /api/v1/health</text>
+
+  <rect x="435" y="242" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="447" y="268" fill="#0F2942" font-family="monospace" font-size="11.5" font-weight="700">GET  /api/v1/analytics/summary</text>
+
+  <rect x="435" y="292" width="250" height="42" rx="8" fill="#FEF2F2" stroke="#FECACA" />
+  <text x="447" y="318" fill="#9F1239" font-family="monospace" font-size="11.5" font-weight="700">POST /api/v1/predict (HTTP 422)</text>
+
+  <rect x="435" y="342" width="250" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="447" y="368" fill="#0F2942" font-family="monospace" font-size="11.5" font-weight="700">POST /api/v1/predict/batch</text>
+
+  <text x="435" y="408" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Stateless Container (:4000) · Multer + CSV</text>
+
+  <!-- Tier 3: ML Pipeline & Data Layer -->
+  <g filter="url(#cardShadow)">
+    <rect x="794" y="106" width="290" height="316" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  </g>
+  <rect x="794" y="106" width="290" height="44" rx="12" fill="#D97706" />
+  <rect x="794" y="136" width="290" height="14" fill="#D97706" />
+  <text x="814" y="133" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. ML Inference &amp; Data Layer</text>
+
+  <text x="814" y="176" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Python 3.11+ · scikit-learn · pandas</text>
+
+  <rect x="814" y="192" width="250" height="62" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
+  <text x="826" y="213" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">ml/predict.py Worker (JSON-lines)</text>
+  <text x="826" y="232" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Loads churn_pipeline_v1.joblib</text>
+  <text x="826" y="246" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">RF: n=200, max_depth=10, balanced</text>
+
+  <rect x="814" y="266" width="250" height="54" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
+  <text x="826" y="287" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">ml/train.py Offline Pipeline</text>
+  <text x="826" y="305" fill="#475569" font-family="system-ui, sans-serif" font-size="11">ColumnTransformer + Stratified 80/20</text>
+
+  <rect x="814" y="332" width="250" height="58" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+  <text x="826" y="353" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Data Storage (MVP / Prod)</text>
+  <text x="826" y="372" fill="#475569" font-family="system-ui, sans-serif" font-size="11">CSV Dataset (7,043 rows) / PostgreSQL</text>
+  <text x="814" y="408" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Artifact: /ml/churn_pipeline_v1.joblib</text>
+
+  <!-- Arrows -->
+  <line x1="326" y1="264" x2="411" y2="264" stroke="#0F2942" stroke-width="2.2" marker-end="url(#arrow)" />
+  <line x1="415" y1="286" x2="330" y2="286" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+  <text x="370" y="254" text-anchor="middle" fill="#0F2942" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">HTTPS/JSON</text>
+  <text x="370" y="302" text-anchor="middle" fill="#0D9488" font-family="system-ui, sans-serif" font-size="10">Risk + Action</text>
+
+  <line x1="705" y1="264" x2="790" y2="264" stroke="#0F2942" stroke-width="2.2" marker-end="url(#arrow)" />
+  <line x1="794" y1="286" x2="709" y2="286" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+  <text x="749" y="254" text-anchor="middle" fill="#0F2942" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">stdin IPC</text>
+  <text x="749" y="302" text-anchor="middle" fill="#B45309" font-family="system-ui, sans-serif" font-size="10">Proba &lt;100ms</text>
+
+  <!-- Bottom Cross-Cutting Footer Strip -->
+  <rect x="36" y="446" width="1048" height="48" rx="10" fill="#E2E8F0" />
+  <text x="560" y="467" text-anchor="middle" fill="#0F2942" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Non-Functional &amp; Cloud-Native Design</text>
+  <text x="560" y="484" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="11">NFR-01: &lt;500 ms p95 Single Prediction  ·  NFR-02: Zero PII in Model Payload  ·  NFR-03: Decoupled REST API  ·  Docker Compose (Frontend + Backend + Optional PostgreSQL)</text>
+</svg>
