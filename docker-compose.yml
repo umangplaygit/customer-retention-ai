@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: customertech-retention-api
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - MODEL_VERSION=v1.0
+      - RISK_THRESHOLD=0.65
+      - LOG_LEVEL=info
+      - DATABASE_URL=postgresql://customertech:${POSTGRES_PASSWORD:-changeme}@db:5432/retention
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: customertech-retention-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    container_name: customertech-retention-db
+    environment:
+      - POSTGRES_DB=retention
+      - POSTGRES_USER=customertech
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: customer-retention-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODEL_VERSION
+        value: v1.0
+      - key: RISK_THRESHOLD
+        value: "0.65"
+      - key: LOG_LEVEL
+        value: info
