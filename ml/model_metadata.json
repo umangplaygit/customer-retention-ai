@@ -1,0 +1,146 @@
+{
+  "model_version": "v1.0",
+  "selected_model": "RandomForestClassifier",
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "trained_at": "2026-12-25T11:56:27.707696+00:00",
+  "dataset": {
+    "rows": 7043,
+    "duplicates_removed": 0,
+    "blank_total_charges_coerced": 11,
+    "churned_count": 1787,
+    "retained_count": 5256,
+    "overall_churn_rate_pct": 25.37,
+    "arpu": 71.82,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "contract_summary": {
+      "Month-to-month": {
+        "total": 3832,
+        "churned": 1613,
+        "churn_rate_pct": 42.09
+      },
+      "One year": {
+        "total": 1472,
+        "churned": 139,
+        "churn_rate_pct": 9.44
+      },
+      "Two year": {
+        "total": 1739,
+        "churned": 35,
+        "churn_rate_pct": 2.01
+      }
+    },
+    "tenure_summary": {
+      "0-12m": {
+        "total": 1830,
+        "churned": 959,
+        "churn_rate_pct": 52.4
+      },
+      "13-36m": {
+        "total": 2229,
+        "churned": 621,
+        "churn_rate_pct": 27.86
+      },
+      "37+m": {
+        "total": 2984,
+        "churned": 207,
+        "churn_rate_pct": 6.94
+      }
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "name": "Logistic Regression (Baseline)",
+      "accuracy": 0.7892,
+      "precision": 0.5595,
+      "recall": 0.8017,
+      "f1_score": 0.659,
+      "roc_auc": 0.8717,
+      "confusion_matrix": {
+        "tn": 825,
+        "fp": 226,
+        "fn": 71,
+        "tp": 287
+      },
+      "test_support": {
+        "total": 1409,
+        "retained": 1051,
+        "churned": 358
+      }
+    },
+    "random_forest": {
+      "name": "Random Forest Classifier (Final Model)",
+      "accuracy": 0.7892,
+      "precision": 0.5631,
+      "recall": 0.7598,
+      "f1_score": 0.6468,
+      "roc_auc": 0.8663,
+      "confusion_matrix": {
+        "tn": 840,
+        "fp": 211,
+        "fn": 86,
+        "tp": 272
+      },
+      "test_support": {
+        "total": 1409,
+        "retained": 1051,
+        "churned": 358
+      }
+    }
+  },
+  "top_features": [
+    {
+      "feature": "tenure",
+      "importance": 0.2158
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.165
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.1193
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 0.1053
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.0613
+    },
+    {
+      "feature": "Contract_One year",
+      "importance": 0.0595
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.0316
+    },
+    {
+      "feature": "TechSupport_No internet service",
+      "importance": 0.0163
+    },
+    {
+      "feature": "StreamingTV_No internet service",
+      "importance": 0.0152
+    },
+    {
+      "feature": "DeviceProtection_No internet service",
+      "importance": 0.014
+    },
+    {
+      "feature": "TechSupport_Yes",
+      "importance": 0.013
+    },
+    {
+      "feature": "OnlineSecurity_No internet service",
+      "importance": 0.0126
+    }
+  ]
+}
