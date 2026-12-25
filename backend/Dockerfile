@@ -21,9 +21,10 @@ COPY ml/requirements-inference.txt ./ml/requirements-inference.txt
 RUN python3 -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir -r /app/ml/requirements-inference.txt
 
-# Copy trained model, ML scripts, and dataset
+# Copy ML scripts and dataset, then train artifact natively for container Python/sklearn version
 COPY ml ./ml
 COPY data ./data
+RUN /opt/venv/bin/python /app/ml/train.py --no-charts
 
 # Copy built Node.js API
 COPY backend/package*.json ./backend/

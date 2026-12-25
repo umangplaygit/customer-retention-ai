@@ -10,17 +10,14 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
@@ -120,6 +117,11 @@ def evaluate_model(name: str, model: Pipeline, X_test: pd.DataFrame, y_test: pd.
 
 
 def export_charts(df: pd.DataFrame, cm_dict: dict, docs_dir: Path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+
     docs_dir.mkdir(parents=True, exist_ok=True)
     sns.set_theme(style="whitegrid", font_scale=1.0)
     navy = "#0F2942"
@@ -205,6 +207,10 @@ def export_charts(df: pd.DataFrame, cm_dict: dict, docs_dir: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Train CustomerTech India churn models")
+    parser.add_argument("--no-charts", action="store_true", help="Skip matplotlib/seaborn PNG chart export")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parent.parent
     data_path = root / "data" / "customer_churn.csv"
     ml_dir = root / "ml"
@@ -344,9 +350,12 @@ def main() -> None:
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Saved model metadata -> {metadata_path}")
 
-    # Export PNG visualizations to /docs/
-    export_charts(df, rf_metrics["confusion_matrix"], docs_dir)
-    print(f"Exported charts to {docs_dir}: confusion_matrix.png, churn_by_contract.png, tenure_distribution.png")
+    # Export PNG visualizations to /docs/ unless skipped (e.g. lightweight Docker build)
+    if args.no_charts:
+        print("Skipping chart export (--no-charts).")
+    else:
+        export_charts(df, rf_metrics["confusion_matrix"], docs_dir)
+        print(f"Exported charts to {docs_dir}: confusion_matrix.png, churn_by_contract.png, tenure_distribution.png")
 
 
 if __name__ == "__main__":

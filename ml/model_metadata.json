@@ -7,7 +7,7 @@
     "class_weight": "balanced",
     "random_state": 42
   },
-  "trained_at": "2026-12-25T11:56:27.707696+00:00",
+  "trained_at": "2026-12-25T13:42:13.913351+00:00",
   "dataset": {
     "rows": 7043,
     "duplicates_removed": 0,
